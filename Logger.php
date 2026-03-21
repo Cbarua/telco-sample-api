@@ -7,16 +7,18 @@ class Logger
     public function __construct($file = 'api.log')
     {
         $this->logFile = $file;
+        date_default_timezone_set("Asia/Colombo");
     }
 
-    public function log($method, $uri, $requestData, $responseData)
+    public function log($method, $uri, $requestData, $responseData, $responseTimeMs = null)
     {
         $entry = [
             'timestamp' => date('Y-m-d H:i:s'),
             'method' => $method,
             'uri' => $uri,
             'request' => $requestData,
-            'response' => $responseData
+            'response' => $responseData,
+            'responseTimeMs' => $responseTimeMs
         ];
 
         // Format as one JSON line per entry for easy parsing, or pretty print for readability
@@ -24,6 +26,9 @@ class Logger
         $logMessage = "--------------------------------------------------\n";
         $logMessage .= "Time: " . $entry['timestamp'] . "\n";
         $logMessage .= "Endpoint: " . $entry['method'] . " " . $entry['uri'] . "\n";
+        if ($responseTimeMs !== null) {
+            $logMessage .= "Response Time: {$responseTimeMs} ms\n";
+        }
         $logMessage .= "Request: \n" . json_encode($entry['request'], JSON_PRETTY_PRINT) . "\n";
         $logMessage .= "Response: \n" . json_encode($entry['response'], JSON_PRETTY_PRINT) . "\n";
         $logMessage .= "--------------------------------------------------\n\n";

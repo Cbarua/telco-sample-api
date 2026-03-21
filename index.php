@@ -1,5 +1,9 @@
 <?php
 
+// Increase execution time limit to accommodate the 40-second simulated delay
+set_time_limit(60);
+$startTime = microtime(true);
+
 require_once 'ApiHandler.php';
 
 header('Content-Type: application/json');
@@ -28,6 +32,12 @@ if ($method !== 'POST') {
 // Log incoming request for debugging (optional)
 // file_put_contents('request_log.txt', print_r([$path, $input], true), FILE_APPEND);
 
+// Simulate occasional 40-second delay (approx 10% chance)
+if (mt_rand(1, 100) <= 10) {
+    sleep(40);
+}
+// sleep(40);
+
 $response = null;
 
 if (strpos($path, '/sms/send') !== false) {
@@ -48,5 +58,6 @@ if (strpos($path, '/sms/send') !== false) {
 }
 
 // Log and Response
-$logger->log($method, $path, $input, $response);
+$responseTimeMs = round((microtime(true) - $startTime) * 1000);
+$logger->log($method, $path, $input, $response, $responseTimeMs);
 echo json_encode($response);

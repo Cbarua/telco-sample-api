@@ -53,20 +53,29 @@ class ApiHandler
             return $this->errorResponse("E1001", "Missing mandatory parameters");
         }
 
+        $otp = $data['otp'];
         // Logic to simulate verification
-        // For testing, let's say '123456' is always valid, or just always return success for the mock
-        $isValid = $data['otp'] === '123456';
-
-        if ($isValid) {
+        // For testing, we can assume:
+        if ($otp === '999999') {
             return [
                 "version" => "1.0",
                 "statusCode" => "S1000",
                 "subscriptionStatus" => "REGISTERED",
                 "statusDetail" => "Success",
-                "subscriberId" => "tel:" . $this->generateRandomString(10), // Example MSISDN
+                "subscriberId" => "tel:" . $this->generateRandomString(10), // Example Masked MSISDN
             ];
+        } elseif ($otp === '111111') {
+            return $this->errorResponse("E1851", "OTP request has being expired");
+        } elseif ($otp === '222222') {
+            return $this->errorResponse("E1852", "Maximum number of OTP attempts had reached");
+        } elseif ($otp === '444444') {
+            return $this->errorResponse("E1854", "Could not find OTP");
+        } elseif ($otp === '555555') {
+            return $this->errorResponse("E1855", "Invalid Reference Number");
+        } elseif ($otp === '777777') {
+            return $this->errorResponse("E1857", "Internal Server Error Occur");
         } else {
-            return $this->errorResponse("E1002", "Invalid OTP");
+            return $this->errorResponse("E1850", "Invalid OTP");
         }
     }
 

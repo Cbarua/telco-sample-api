@@ -1,0 +1,20 @@
+## 2026-03-22:
+
+### 1. ApiHandler.php
+- OTP verification flow:
+    - Magic otp (e.g. 999999) for success.
+    - 111111 for otp expired.
+    - 222222 for maximum number of OTP attempts had reached.
+    - 444444 for could not find OTP.
+    - 555555 for invalid Reference Number.
+    - 777777 for internal server error.
+    - everything else is invalid.
+
+### 2. Logger.php
+- Set the default timezone to "Asia/Colombo".
+- log response time in ms.
+
+### 3. index.php
+- Added simulated 40-second randomized delay (approx 10% chance) to simulate real api condition.
+- Record and log response time.
+
