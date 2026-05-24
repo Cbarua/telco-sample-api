@@ -36,15 +36,30 @@ class ApiHandler
     public function handleOtpRequest($data)
     {
         if (!isset($data['applicationId']) || !isset($data['password']) || !isset($data['subscriberId'])) {
-            return $this->errorResponse("E1001", "Missing mandatory parameters");
+            return $this->errorResponse("E1856", "Invalid Request");
         }
 
-        return [
-            "version" => "1.0",
-            "statusCode" => "S1000",
-            "referenceNo" => $this->generateId(15),
-            "statusDetail" => "Success"
-        ];
+        $subscriberId = $data['subscriberId'];
+        // Logic to simulate OTP request
+        // For testing, we can assume:
+        if ($subscriberId === 'tel:94781234560') {
+            return $this->errorResponse("E1853", "Maximum number of OTP requests reached for [msisdn/sender ID]");
+        } elseif ($subscriberId === 'tel:94781234561') {
+            return $this->errorResponse("E1857", "Internal Server Error Occur");
+        } elseif ($subscriberId === 'tel:94781234562') {
+            return $this->errorResponse("E1301", "Requested ApplicationID is not allowed within the System for operator unknown");
+        } elseif ($subscriberId === 'tel:94781234563') {
+            return $this->errorResponse("E1351", "user already registered");
+        } elseif ($subscriberId === 'tel:94781234564') {
+            return $this->errorResponse("E1603", "temporary System Error occurred while delivering your request");
+        } else {
+            return [
+                "version" => "1.0",
+                "statusCode" => "S1000",
+                "referenceNo" => $this->generateId(15),
+                "statusDetail" => "Success"
+            ];
+        }
     }
 
     public function handleOtpVerify($data)
