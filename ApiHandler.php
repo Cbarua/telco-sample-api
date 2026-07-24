@@ -40,11 +40,11 @@ class ApiHandler
         }
 
         // Set to true to enable Tap Simulator, false to use mock response
-        $isTapSimualatorEnabled = true;
+        $isTapSimualatorEnabled = getenv('TAP_SIMULATOR_ENABLED') ?? false;
 
         if ($isTapSimualatorEnabled) {
             // Send the request to the Tap Simulator
-            $url = "http://localhost:7000/ussd/send"; // Replace with actual Tap Simulator URL
+            $url = getenv('TAP_SIMULATOR_URL') . "/ussd/send";
             $ch = curl_init($url);
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_POST, true);

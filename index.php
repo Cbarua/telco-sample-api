@@ -4,6 +4,7 @@
 set_time_limit(60);
 $startTime = microtime(true);
 
+require_once 'loadEnv.php';
 require_once 'ApiHandler.php';
 
 header('Content-Type: application/json');
