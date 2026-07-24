@@ -40,7 +40,9 @@ if (mt_rand(1, 100) <= 10) {
 
 $response = null;
 
-if (strpos($path, '/sms/send') !== false) {
+if (strpos($path, '/ussd/send') !== false) {
+    $response = $handler->handleUssd($input);
+} elseif (strpos($path, '/sms/send') !== false) {
     $response = $handler->handleSmsSend($input);
 } elseif (strpos($path, '/otp/request') !== false) {
     $response = $handler->handleOtpRequest($input);

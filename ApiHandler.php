@@ -33,6 +33,53 @@ class ApiHandler
         ];
     }
 
+    public function handleUssd($data) {
+        
+        if (!isset($data['applicationId']) || !isset($data['password']) || !isset($data['destinationAddress']) || !isset($data['message']) || !isset($data['sessionId'])) {
+            return $this->errorResponse("E1001", "Missing mandatory parameters");
+        }
+
+        // Set to true to enable Tap Simulator, false to use mock response
+        $isTapSimualatorEnabled = true;
+
+        if ($isTapSimualatorEnabled) {
+            // Send the request to the Tap Simulator
+            $url = "http://localhost:7000/ussd/send"; // Replace with actual Tap Simulator URL
+            $ch = curl_init($url);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+            curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                'Content-Type: application/json',
+                'Accept: application/json'
+            ]);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 10); // Set a timeout for the request
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5); // Set a connection timeout
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // Disable SSL verification for testing (not recommended for production)
+            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false); // Disable SSL host verification for testing (not recommended for production)
+            
+            $response = curl_exec($ch);
+            if (curl_errno($ch)) {
+                // Handle cURL error
+                $error_msg = curl_error($ch);
+                curl_close($ch);
+                return $this->errorResponse("E1857", "Internal Server Error Occur: " . $error_msg);
+            }
+
+            $response = json_decode($response, true);
+            return $response;
+        }
+
+        // Mock response for USSD
+        return [
+            "version" => "1.0",
+            "requestId" => $this->generateId(10),
+            "timeStamp" => date("YmdHis"),
+            "statusCode" => "S1000",
+            "statusDetail" => "Success."
+        ];
+    }
+
     public function handleOtpRequest($data)
     {
         if (!isset($data['applicationId']) || !isset($data['password']) || !isset($data['subscriberId'])) {
