@@ -181,12 +181,18 @@ class ApiHandler
             return $this->errorResponse("E1001", "Missing mandatory parameters");
         }
 
+        $subscriberId = $data['subscriberId'];
+        $status = "REGISTERED"; // Default status
+        if ($subscriberId === 'tel:94781234560') {
+            $status = "UNREGISTERED";
+        }
+
         // Mock response: let's assume everyone is registered for simplicity, or random
         return [
             "version" => "1.0",
             "statusCode" => "S1000",
             "statusDetail" => "Request was successfully processed",
-            "subscriptionStatus" => "REGISTERED"
+            "subscriptionStatus" => $status
         ];
     }
 
