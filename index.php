@@ -33,11 +33,17 @@ if ($method !== 'POST') {
 // Log incoming request for debugging (optional)
 // file_put_contents('request_log.txt', print_r([$path, $input], true), FILE_APPEND);
 
-// Simulate occasional 40-second delay (approx 10% chance)
-if (mt_rand(1, 100) <= 10) {
-    sleep(40);
+// Simulate occasional 40-second delay
+$simulateDelay = getenv('SIMULATE_DELAY') ?? false;
+if ($simulateDelay) {
+    $simulateRandomDelay = getenv('SIMULATE_RANDOM_DELAY') ?? false;
+
+    // If random is requested, calculate the 10% chance. 
+    // If random is NOT requested, trigger the delay 100% of the time.
+    if (!$simulateRandomDelay || rand(1, 10) === 1) { 
+        sleep(40);
+    }
 }
-// sleep(40);
 
 $response = null;
 
