@@ -41,7 +41,7 @@ if ($simulateDelay) {
     // If random is requested, calculate the 10% chance. 
     // If random is NOT requested, trigger the delay 100% of the time.
     if (!$simulateRandomDelay || rand(1, 10) === 1) { 
-        sleep(40);
+        sleep(intval(getenv('DELAY_SECONDS') ?? 40)); // Delay for specified seconds
     }
 }
 
