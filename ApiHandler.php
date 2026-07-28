@@ -3,7 +3,7 @@
 class ApiHandler
 {
 
-    public function handleSmsSend($data)
+    public function handleSmsSend(array $data)
     {
         // Basic Validation
         if (!isset($data['applicationId']) || !isset($data['password']) || !isset($data['message']) || !isset($data['destinationAddresses'])) {
@@ -33,7 +33,7 @@ class ApiHandler
         ];
     }
 
-    public function handleUssd($data) {
+    public function handleUssd(array $data) {
         
         if (!isset($data['applicationId']) || !isset($data['password']) || !isset($data['destinationAddress']) || !isset($data['message']) || !isset($data['sessionId'])) {
             return $this->errorResponse("E1001", "Missing mandatory parameters");
@@ -80,7 +80,7 @@ class ApiHandler
         ];
     }
 
-    public function handleOtpRequest($data)
+    public function handleOtpRequest(array $data)
     {
         if (!isset($data['applicationId']) || !isset($data['password']) || !isset($data['subscriberId'])) {
             return $this->errorResponse("E1856", "Invalid Request");
@@ -109,7 +109,7 @@ class ApiHandler
         }
     }
 
-    public function handleOtpVerify($data)
+    public function handleOtpVerify(array $data)
     {
         if (!isset($data['applicationId']) || !isset($data['password']) || !isset($data['referenceNo']) || !isset($data['otp'])) {
             return $this->errorResponse("E1001", "Missing mandatory parameters");
@@ -141,7 +141,7 @@ class ApiHandler
         }
     }
 
-    private function errorResponse($code, $detail)
+    private function errorResponse(string $code, string $detail)
     {
         return [
             "version" => "1.0",
@@ -150,7 +150,7 @@ class ApiHandler
         ];
     }
 
-    private function generateId($length = 18)
+    private function generateId(int $length = 18)
     {
         $id = "";
         for ($i = 0; $i < $length; $i++) {
@@ -158,7 +158,7 @@ class ApiHandler
         }
         return $id;
     }
-    public function handleUserSubscription($data)
+    public function handleUserSubscription(array $data)
     {
         if (!isset($data['applicationId']) || !isset($data['password']) || !isset($data['subscriberId']) || !isset($data['action'])) {
             return $this->errorResponse("E1001", "Missing mandatory parameters");
@@ -175,7 +175,7 @@ class ApiHandler
         ];
     }
 
-    public function handleSubscriberStatus($data)
+    public function handleSubscriberStatus(array $data)
     {
         if (!isset($data['applicationId']) || !isset($data['password']) || !isset($data['subscriberId'])) {
             return $this->errorResponse("E1001", "Missing mandatory parameters");
@@ -196,7 +196,7 @@ class ApiHandler
         ];
     }
 
-    public function handleBaseSize($data)
+    public function handleBaseSize(array $data)
     {
         if (!isset($data['applicationId']) || !isset($data['password'])) {
             return $this->errorResponse("E1001", "Missing mandatory parameters");
@@ -209,7 +209,7 @@ class ApiHandler
             "statusDetail" => "Success."
         ];
     }
-    private function generateRandomString($length = 10)
+    private function generateRandomString(int$length = 10)
     {
         $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $charactersLength = strlen($characters);
