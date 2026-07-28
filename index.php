@@ -34,9 +34,9 @@ if ($method !== 'POST') {
 // file_put_contents('request_log.txt', print_r([$path, $input], true), FILE_APPEND);
 
 // Simulate occasional 40-second delay
-$simulateDelay = getenv('SIMULATE_DELAY') ?? false;
+$simulateDelay = filter_var(getenv('SIMULATE_DELAY'), FILTER_VALIDATE_BOOLEAN);
 if ($simulateDelay) {
-    $simulateRandomDelay = getenv('SIMULATE_RANDOM_DELAY') ?? false;
+    $simulateRandomDelay = filter_var(getenv('SIMULATE_RANDOM_DELAY'), FILTER_VALIDATE_BOOLEAN);
 
     // If random is requested, calculate the 10% chance. 
     // If random is NOT requested, trigger the delay 100% of the time.
