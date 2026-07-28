@@ -6,7 +6,7 @@ class Logger
 
     public function __construct($file = 'api.log')
     {
-        $this->logFile = $file;
+        $this->logFile = (strpos($file, '/') === 0) ? $file : __DIR__ . '/' . $file;
         date_default_timezone_set("Asia/Colombo");
     }
 
