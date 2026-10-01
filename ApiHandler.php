@@ -209,7 +209,86 @@ class ApiHandler
             "statusDetail" => "Success."
         ];
     }
-    private function generateRandomString(int$length = 10)
+
+    public function handleSubscriberList(array $data)
+    {
+        $version = $data['version'] ?? '1.0';
+
+        if (!isset($data['applicationId']) || !isset($data['password']) || !isset($data['requestPage'])) {
+            return [
+                "version" => $version,
+                "statusCode" => "E1107",
+                "statusDetail" => "Request Is Invalid. Refer The API Documentation For The Mandatory Fields And Correct Format Of The Request."
+            ];
+        }
+
+        $requestPage = $data['requestPage'];
+        if (!is_numeric($requestPage) || (int)$requestPage < 1) {
+            return [
+                "version" => $version,
+                "statusCode" => "E1106",
+                "statusDetail" => "Invalid Request Page, Page Number Should Be 1 Or Greater"
+            ];
+        }
+
+        $requestPage = (int)$requestPage;
+        $totalPages = intval(getenv('MOCK_SUBSCRIBER_TOTAL_PAGES') ?: 3);
+        $pageSize = intval(getenv('MOCK_SUBSCRIBER_PAGE_SIZE') ?: 5);
+
+        if ($requestPage > $totalPages) {
+            return [
+                "version" => $version,
+                "statusCode" => "S1001",
+                "statusDetail" => "No Subscribers Found",
+                "nextPageNumber" => -1,
+                "moreDataAvailable" => false,
+                "subscribers" => []
+            ];
+        }
+
+        $moreDataAvailable = ($requestPage < $totalPages);
+        $nextPageNumber = $moreDataAvailable ? ($requestPage + 1) : -1;
+
+        $statuses = ["REGISTERED", "TRIAL", "TEMPORARY_BLOCKED"];
+        $amounts = ["30.00 LKR", "5.00 LKR", "10.00 LKR", "20.00 LKR", "50.00 LKR"];
+
+        $subscribers = [];
+        $startOffset = ($requestPage - 1) * $pageSize;
+
+        for ($i = 0; $i < $pageSize; $i++) {
+            $index = $startOffset + $i + 1;
+            $phoneSuffix = str_pad((string)$index, 6, "0", STR_PAD_LEFT);
+            $subscriberMsisdn = "tel:9471" . $phoneSuffix;
+
+            // Deterministic date and status
+            $day = str_pad((string)(($index % 28) + 1), 2, "0", STR_PAD_LEFT);
+            $hour = str_pad((string)(($index * 3) % 24), 2, "0", STR_PAD_LEFT);
+            $minute = str_pad((string)(($index * 7) % 60), 2, "0", STR_PAD_LEFT);
+            $second = str_pad((string)(($index * 11) % 60), 2, "0", STR_PAD_LEFT);
+            $lastChargedDate = "2026-01-{$day} {$hour}:{$minute}:{$second}";
+
+            $status = $statuses[$i % count($statuses)];
+            $amount = $amounts[$i % count($amounts)];
+
+            $subscribers[] = [
+                "subscriberId" => $subscriberMsisdn,
+                "subscriptionStatus" => $status,
+                "lastChargedDate" => $lastChargedDate,
+                "lastChargedAmount" => $amount
+            ];
+        }
+
+        return [
+            "version" => $version,
+            "statusCode" => "S1000",
+            "statusDetail" => "Request was successfully processed",
+            "nextPageNumber" => $nextPageNumber,
+            "moreDataAvailable" => $moreDataAvailable,
+            "subscribers" => $subscribers
+        ];
+    }
+
+    private function generateRandomString(int $length = 10)
     {
         $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $charactersLength = strlen($characters);

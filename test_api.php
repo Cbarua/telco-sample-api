@@ -65,6 +65,33 @@ $baseSizeResponse = makeRequest($baseUrl . "/subscription/query-base", [
 ]);
 print_r($baseSizeResponse);
 
+echo "\nTesting Get Subscriber List (Page 1)...\n";
+$subListResponse = makeRequest($baseUrl . "/subscription/getSubscriberList", [
+    "applicationId" => "APP_TEST",
+    "password" => "pass123",
+    "version" => "1.0",
+    "requestPage" => 1
+]);
+print_r($subListResponse);
+
+echo "\nTesting Get Subscriber List (Out of bounds Page 4 -> S1001)...\n";
+$emptySubListResponse = makeRequest($baseUrl . "/subscription/getSubscriberList", [
+    "applicationId" => "APP_TEST",
+    "password" => "pass123",
+    "version" => "1.0",
+    "requestPage" => 4
+]);
+print_r($emptySubListResponse);
+
+echo "\nTesting Get Subscriber List (Invalid Page 0 -> E1106)...\n";
+$invalidSubListResponse = makeRequest($baseUrl . "/subscription/getSubscriberList", [
+    "applicationId" => "APP_TEST",
+    "password" => "pass123",
+    "version" => "1.0",
+    "requestPage" => 0
+]);
+print_r($invalidSubListResponse);
+
 function makeRequest($url, $payload)
 {
     $ch = curl_init($url);

@@ -52,6 +52,7 @@ Base URL: `http://telco.api/`
 - **POST** `/subscription/send` - Subscribe (`action: 1`) or Unsubscribe (`action: 0`).
 - **POST** `/subscription/getStatus` - Check subscriber status.
 - **POST** `/subscription/query-base` - Get total subscriber count.
+- **POST** `/subscription/getSubscriberList` - Retrieve paginated list of subscribers with charging and status details.
 
 ## Usage
 

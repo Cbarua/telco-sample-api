@@ -61,6 +61,8 @@ if (strpos($path, '/ussd/send') !== false) {
     $response = $handler->handleSubscriberStatus($input);
 } elseif (strpos($path, '/subscription/query-base') !== false) {
     $response = $handler->handleBaseSize($input);
+} elseif (strpos($path, '/subscription/getSubscriberList') !== false) {
+    $response = $handler->handleSubscriberList($input);
 } else {
     http_response_code(404);
     $response = ["status" => "404", "message" => "Endpoint not found: $path"];

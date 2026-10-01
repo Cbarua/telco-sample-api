@@ -18,3 +18,21 @@
 - Added simulated 40-second randomized delay (approx 10% chance) to simulate real api condition.
 - Record and log response time.
 
+## 2026-08-25:
+
+### 1. ApiHandler.php
+- Implemented `handleSubscriberList(array $data)` endpoint handler supporting:
+    - Mandatory parameter validation (`applicationId`, `password`, `requestPage`) returning `E1107`.
+    - Page validation (`requestPage >= 1`) returning `E1106`.
+    - Configurable pagination with deterministic mock subscriber items (MSISDN, status, last charged date, last charged amount).
+    - `S1000` with next page / more data indicator, and `S1001` when exceeding total pages.
+
+### 2. index.php
+- Added `/subscription/getSubscriberList` route mapping to `$handler->handleSubscriberList($input)`.
+
+### 3. .env & Configuration
+- Added `MOCK_SUBSCRIBER_TOTAL_PAGES` and `MOCK_SUBSCRIBER_PAGE_SIZE` configuration variables.
+
+### 4. Tests & Documentation
+- Added test cases in `test_api.php` and `test_local.php`.
+- Updated `README.md` with `/subscription/getSubscriberList` documentation.
