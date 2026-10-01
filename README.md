@@ -48,6 +48,26 @@ Base URL: `http://telco.api/`
 - **POST** `/otp/request` - Request an OTP (returns a `referenceNo`).
 - **POST** `/otp/verify` - Verify an OTP.
 
+Magic values return errors; everything else succeeds.
+
+| `/otp/request` subscriberId (Sri Lanka / Bangladesh) | Response |
+|---|---|
+| `tel:94781234560` / `tel:8801812345670` | E1853 max OTP requests reached |
+| `tel:94781234561` / `tel:8801812345671` | E1857 internal server error |
+| `tel:94781234562` / `tel:8801812345672` | E1301 operator unknown |
+| `tel:94781234563` / `tel:8801812345673` | E1351 user already registered |
+| `tel:94781234564` / `tel:8801812345674` | E1603 temporary system error |
+
+| `/otp/verify` otp | Response |
+|---|---|
+| `999999` | S1000 success |
+| `111111` | E1851 expired |
+| `222222` | E1852 max attempts |
+| `444444` | E1854 OTP not found |
+| `555555` | E1855 invalid reference number |
+| `777777` | E1857 internal server error |
+| anything else | E1850 invalid OTP |
+
 ### Subscription
 - **POST** `/subscription/send` - Subscribe (`action: 1`) or Unsubscribe (`action: 0`).
 - **POST** `/subscription/getStatus` - Check subscriber status.

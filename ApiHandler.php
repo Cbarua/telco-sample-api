@@ -88,16 +88,16 @@ class ApiHandler
 
         $subscriberId = $data['subscriberId'];
         // Logic to simulate OTP request
-        // For testing, we can assume:
-        if ($subscriberId === 'tel:94781234560') {
+        // Magic numbers (Sri Lanka 0781234560-4, Bangladesh 01812345670-4) return errors:
+        if (in_array($subscriberId, ['tel:94781234560', 'tel:8801812345670'], true)) {
             return $this->errorResponse("E1853", "Maximum number of OTP requests reached for [msisdn/sender ID]");
-        } elseif ($subscriberId === 'tel:94781234561') {
+        } elseif (in_array($subscriberId, ['tel:94781234561', 'tel:8801812345671'], true)) {
             return $this->errorResponse("E1857", "Internal Server Error Occur");
-        } elseif ($subscriberId === 'tel:94781234562') {
+        } elseif (in_array($subscriberId, ['tel:94781234562', 'tel:8801812345672'], true)) {
             return $this->errorResponse("E1301", "Requested ApplicationID is not allowed within the System for operator unknown");
-        } elseif ($subscriberId === 'tel:94781234563') {
+        } elseif (in_array($subscriberId, ['tel:94781234563', 'tel:8801812345673'], true)) {
             return $this->errorResponse("E1351", "user already registered");
-        } elseif ($subscriberId === 'tel:94781234564') {
+        } elseif (in_array($subscriberId, ['tel:94781234564', 'tel:8801812345674'], true)) {
             return $this->errorResponse("E1603", "temporary System Error occurred while delivering your request");
         } else {
             return [

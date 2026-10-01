@@ -36,3 +36,17 @@
 ### 4. Tests & Documentation
 - Added test cases in `test_api.php` and `test_local.php`.
 - Updated `README.md` with `/subscription/getSubscriberList` documentation.
+
+## 2026-10-01:
+
+### 1. ApiHandler.php
+- OTP request magic numbers now also match Bangladeshi (bdapps) numbers, so the bdapps error paths can be tested locally:
+    - tel:94781234560 / tel:8801812345670 for maximum number of OTP requests reached (E1853).
+    - tel:94781234561 / tel:8801812345671 for internal server error (E1857).
+    - tel:94781234562 / tel:8801812345672 for operator unknown (E1301).
+    - tel:94781234563 / tel:8801812345673 for user already registered (E1351).
+    - tel:94781234564 / tel:8801812345674 for temporary system error (E1603).
+    - every other number succeeds.
+
+### 2. README.md
+- Documented the OTP magic numbers.
